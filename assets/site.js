@@ -1,6 +1,6 @@
 // Clover Lane Post — shared behaviour: optional sound (made in the browser, no audio files),
 // the sound toggle and the album counter in the header.
-import { load, save } from "/assets/stamp.js";
+import { load, save } from "/assets/stamp.js?v=4";
 
 let ctx = null;
 let enabled = load().sound === true;

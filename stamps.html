@@ -10,8 +10,8 @@
 <meta property="og:description" content="Every stamp you kept from a lost address on Shell & Co..">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/lora.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/pages.css">
+<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/pages.css?v=4">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -80,10 +80,10 @@
     </nav>
   </div>
 </footer>
-<script type="module" src="/assets/site.js"></script>
+<script type="module" src="/assets/site.js?v=4"></script>
 <script type="module">
-import { describe, stampSVG, load, save } from "/assets/stamp.js";
-import { updateAlbumCount } from "/assets/site.js";
+import { describe, stampSVG, load, save } from "/assets/stamp.js?v=4";
+import { updateAlbumCount } from "/assets/site.js?v=4";
 const grid = document.getElementById("grid"), empty = document.getElementById("empty");
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function render() {

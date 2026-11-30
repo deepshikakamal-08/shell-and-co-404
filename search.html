@@ -10,8 +10,8 @@
 <meta property="og:description" content="Search the pages of Shell & Co..">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/lora.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/pages.css">
+<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/pages.css?v=4">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -70,9 +70,9 @@
     </nav>
   </div>
 </footer>
-<script type="module" src="/assets/site.js"></script>
+<script type="module" src="/assets/site.js?v=4"></script>
 <script type="module">
-import { rank, PAGES } from "/assets/search-index.js";
+import { rank, PAGES } from "/assets/search-index.js?v=4";
 const q = document.getElementById("q"), out = document.getElementById("results"), count = document.getElementById("count");
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function show() {

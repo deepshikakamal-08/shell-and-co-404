@@ -3,11 +3,11 @@
 // forwarding note on the back, and lets the visitor deliver it to a real page.
 // Everything here is an enhancement: the page already explains the 404 and
 // offers Home / Back / Search without JavaScript.
-import { describe, stampSVG, postmarkSVG, load, save } from "/assets/stamp.js";
-import { rank } from "/assets/search-index.js";
-import { play, updateAlbumCount } from "/assets/site.js";
-import { SHELLY, SHELLS, OLD_SHELL, SIGN, STARFISH } from "/assets/art.js";
-import { initGuestbook } from "/assets/guestbook.js";
+import { describe, stampSVG, postmarkSVG, load, save } from "/assets/stamp.js?v=4";
+import { rank } from "/assets/search-index.js?v=4";
+import { play, updateAlbumCount } from "/assets/site.js?v=4";
+import { SHELLY, SHELLS, OLD_SHELL, SIGN, STARFISH } from "/assets/art.js?v=4";
+import { initGuestbook } from "/assets/guestbook.js?v=4";
 
 const $ = (s) => document.querySelector(s);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -2,11 +2,11 @@
 // Network first, always: online visits behave exactly as without this file
 // (the 404 page keeps its real HTTP 404 status). Only when the network is gone
 // does Shelly hand out the copies kept here.
-const CACHE = "shell-co-v2";
+const CACHE = "shell-co-v3";
 const PAGES = ["/", "/listings", "/stamps", "/about", "/search"];
 const ASSETS = [
-  "/assets/site.css", "/assets/post.css", "/assets/pages.css",
-  "/assets/site.js", "/assets/post.js", "/assets/stamp.js", "/assets/art.js", "/assets/search-index.js", "/assets/guestbook.js",
+  "/assets/site.css?v=4", "/assets/post.css?v=4", "/assets/pages.css?v=4",
+  "/assets/site.js?v=4", "/assets/post.js?v=4", "/assets/stamp.js?v=4", "/assets/art.js?v=4", "/assets/search-index.js?v=4", "/assets/guestbook.js?v=4",
   "/assets/fonts/lora.woff", "/assets/fonts/lora-italic.woff", "/assets/fonts/poppins-500.woff",
   "/favicon.svg",
 ];
