@@ -330,3 +330,58 @@ kbd {
 @keyframes throw { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(calc(var(--dx) * .5), calc(var(--dy) * .5 - 120px)) rotate(200deg); } 100% { transform: translate(var(--dx), var(--dy)) rotate(380deg) scale(.6); opacity: .2; } }
 @media (max-width: 980px) { .bottles-card { grid-template-columns: 1fr; gap: 26px; padding: 28px; } }
 @media (max-width: 640px) { .bottles-card { padding: 22px 16px; } .bottle-preview { font-size: 1.02rem; } }
+
+/* ---------- Written in the sand (the lost address) ---------- */
+.sand-writing { left: 3%; bottom: 6%; width: 31%; --z: 40px; height: 12%; overflow: hidden; pointer-events: none; transform: translate3d(0, 0, var(--z)) rotate(-4deg); }
+.sand-writing span {
+  display: block; white-space: nowrap; overflow: hidden; text-overflow: clip; font-family: var(--serif); font-style: italic; font-weight: 600;
+  font-size: clamp(11px, 1.45vw, 19px); color: rgba(126, 86, 40, .62); text-shadow: 0 1px 0 rgba(255, 248, 225, .9), 0 -1px 0 rgba(120, 80, 30, .25);
+  clip-path: inset(0 100% 0 0); animation: scribe 11s steps(40, end) infinite;
+}
+.sand-writing .sweep { position: absolute; top: -40%; bottom: -40%; left: -60%; width: 60%; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, .95), rgba(215, 235, 245, .8) 45%, rgba(143, 192, 220, 0) 70%); animation: sweep 11s ease-in-out infinite; }
+@keyframes scribe { 0%, 4% { clip-path: inset(0 100% 0 0); opacity: 1; } 30%, 76% { clip-path: inset(0 0 0 0); opacity: 1; } 84% { opacity: 0; clip-path: inset(0 0 0 0); } 100% { opacity: 0; } }
+@keyframes sweep { 0%, 74% { transform: translateX(0); opacity: 0; } 76% { opacity: 1; } 88% { transform: translateX(300%); opacity: .9; } 92%, 100% { transform: translateX(320%); opacity: 0; } }
+
+/* ---------- Beachcombing: hidden things to find ---------- */
+.find { padding: 0; margin: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* Only the things you can press take clicks inside the 3D stage */
+.stage, .stage .layer { pointer-events: none; }
+.stage .find, .stage .shelly-btn { pointer-events: auto; }
+.find:focus-visible { outline: 3px dashed var(--ink); outline-offset: 5px; border-radius: 10px; }
+.sky .gulls { position: absolute; left: 22%; top: 30%; width: 70px; color: #6b4d51; animation: gulls 9s ease-in-out infinite; }
+.sky .gulls svg { width: 100%; display: block; }
+.find:not(.found):hover { filter: drop-shadow(0 0 6px rgba(255, 236, 160, .95)); }
+.find.found { cursor: default; }
+.find .twinkle { position: absolute; right: -4px; top: -6px; width: 12px; height: 12px; pointer-events: none; animation: twinkle 2.4s ease-in-out infinite; }
+.find.found .twinkle { display: none; }
+@keyframes twinkle { 0%, 70%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 80% { opacity: 1; transform: scale(1) rotate(45deg); } }
+.clam { left: 34%; bottom: 7%; width: 8%; --z: 55px; }
+.hole { left: 46%; bottom: 25%; width: 7%; --z: 15px; }
+.clam svg, .hole svg { width: 100%; height: auto; overflow: visible; display: block; }
+.clam .lid { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .6s var(--ease-spring); }
+.clam.found .lid { transform: rotate(-38deg) translateY(-2px); }
+.clam .pearl { opacity: 0; transition: opacity .4s .25s; }
+.clam.found .pearl { opacity: 1; }
+.hole .peek { opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .45s var(--ease-spring); }
+.hole.found .peek { opacity: 1; transform: none; }
+.sign.found svg { animation: wobble-sign .6s ease-in-out; }
+@keyframes wobble-sign { 25% { transform: rotate(-6deg); } 75% { transform: rotate(5deg); } }
+.sign svg { transform-origin: 50% 100%; }
+.gulls.found { animation: gulls 9s ease-in-out infinite, flap .5s 3; }
+@keyframes flap { 50% { transform: translateY(-6px) scaleY(.7); } }
+.comb { position: absolute; left: 14px; top: 14px; z-index: 5; margin: 0; padding: 6px 12px 5px; border-radius: 999px; background: rgba(255, 250, 240, .9); border: 1.5px solid var(--line);
+  font-family: var(--sans); font-size: .74rem; color: var(--text); box-shadow: 0 2px 0 var(--line); animation: rise .5s 2s var(--ease-out) both; }
+.comb b { color: var(--ink); }
+.comb.done { background: #f4d77a; }
+.pop-spark { position: absolute; z-index: 6; pointer-events: none; font-size: 22px; color: #f4b740; animation: spark .9s ease-out forwards; }
+@keyframes spark { from { opacity: 1; transform: translate(-50%, -50%) scale(.4); } to { opacity: 0; transform: translate(-50%, -160%) scale(1.4); } }
+.reward { position: absolute; left: 50%; top: 46%; width: 22%; z-index: 7; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(-20deg); }
+.reward.show { animation: reward 3.4s var(--ease-out) forwards; }
+@keyframes reward { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(-20deg); } 18% { opacity: 1; transform: translate(-50%, -50%) scale(1.08) rotate(6deg); } 28%, 78% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); } 100% { opacity: 0; transform: translate(260%, -300%) scale(.2) rotate(40deg); } }
+@media (max-width: 640px) { .comb { font-size: .66rem; left: 10px; top: 10px; } .reward { width: 30%; } .clam { bottom: 15%; left: 30%; width: 9%; } .hole { bottom: 30%; } .sand-writing { bottom: 12%; } }
+@media (prefers-reduced-motion: reduce) {
+  .sand-writing span { animation: none; clip-path: none; }
+  .sand-writing .sweep, .find .twinkle { display: none; }
+  .reward.show { animation: none; opacity: 1; transform: translate(-50%, -50%); }
+}

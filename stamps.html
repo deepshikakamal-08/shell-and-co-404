@@ -10,8 +10,8 @@
 <meta property="og:description" content="Every stamp you kept from a lost address on Shell & Co..">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/lora.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=4">
-<link rel="stylesheet" href="/assets/pages.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=5">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -80,10 +80,10 @@
     </nav>
   </div>
 </footer>
-<script type="module" src="/assets/site.js?v=4"></script>
+<script type="module" src="/assets/site.js?v=5"></script>
 <script type="module">
-import { describe, stampSVG, load, save } from "/assets/stamp.js?v=4";
-import { updateAlbumCount } from "/assets/site.js?v=4";
+import { describe, stampSVG, load, save } from "/assets/stamp.js?v=5";
+import { updateAlbumCount } from "/assets/site.js?v=5";
 const grid = document.getElementById("grid"), empty = document.getElementById("empty");
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function render() {
@@ -101,7 +101,7 @@ function render() {
     const info = describe(a.path);
     const date = a.at ? new Date(a.at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
     const tilt = ((info.seed % 7) - 3) + "deg";
-    return `<li class="${a.specimen ? "specimen" : ""}"><div class="slot" style="--tilt:${tilt}">${stampSVG(info, { gold: a.gold })}</div>
+    return `<li class="${a.specimen ? "specimen" : ""}"><div class="slot" style="--tilt:${tilt}">${stampSVG(info, { gold: a.gold, label: a.path === "/keeper/shore" ? "BEACHCOMBER · GOLD" : undefined })}</div>
       <p class="cap"><a href="${esc(a.path)}">${esc(a.shown || a.path)}</a><small>${a.specimen ? "Specimen" : "No." + info.serial + " · " + date}${info.misprint ? " · misprint" : ""}${a.gold ? " · first class" : ""}</small></p></li>`;
   }).join("") + (items.length ? Array.from({ length: (8 - (items.length % 8)) % 8 }, () => `<li class="blank" aria-hidden="true"><div class="slot">Empty slot</div></li>`).join("") : "");
   updateAlbumCount();

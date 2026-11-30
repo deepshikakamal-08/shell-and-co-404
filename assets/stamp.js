@@ -34,7 +34,7 @@ const MOTIFS = {
 export const MOTIF_NAMES = Object.keys(MOTIFS);
 const MOTIF_WORDS = {
   moon: "moon", lunar: "moon", night: "moon", weather: "moon",
-  shell: "shell", shells: "shell", beach: "shell", sand: "shell", crab: "shell", shelly: "shell", tide: "shell",
+  shell: "shell", shells: "shell", shore: "shell", keeper: "shell", beach: "shell", sand: "shell", crab: "shell", shelly: "shell", tide: "shell",
   cake: "cake", shortcake: "cake", strawberry: "cake", bakery: "cake", bake: "cake", menu: "cake", tart: "cake", birthday: "cake", bun: "cake", bread: "cake",
   clover: "clover", luck: "clover", lucky: "clover", garden: "clover", seed: "clover", plant: "clover",
   mushroom: "mushroom", forest: "mushroom", wood: "mushroom",
@@ -138,7 +138,7 @@ export function stampSVG(info, opts = {}) {
   const frame = gold
     ? `<rect x="11.5" y="11.5" width="97" height="127" fill="none" stroke="url(#${uid}g)" stroke-width="3"/><rect x="15.5" y="15.5" width="89" height="119" fill="none" stroke="url(#${uid}g)" stroke-width="1"/>`
     : `<rect x="13" y="13" width="94" height="124" fill="none" stroke="${fg}" stroke-width="1.1" opacity=".75"/>`;
-  const topLabel = gold ? "FIRST CLASS · REGULAR" : info.misprint ? "MISPRINT · RARE" : "SHELL &amp; CO. POST";
+  const topLabel = opts.label ? opts.label : gold ? "FIRST CLASS · REGULAR" : info.misprint ? "MISPRINT · RARE" : "SHELL &amp; CO. POST";
   const title = esc(opts.title || `Stamp: ${info.fullName}, ${info.series} series, number ${info.serial}${info.misprint ? ", rare upside-down misprint" : ""}${gold ? ", first-class regular's issue" : ""}`);
   return `<svg class="stamp-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${title}">
 <defs>

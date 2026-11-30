@@ -10,8 +10,8 @@
 <meta property="og:description" content="Shell & Co. is an invented seaside letting agency for hermit crabs. Follow a broken link and Shelly, the beach postie, turns it into a returned letter with its own stamp.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/lora.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=4">
-<link rel="stylesheet" href="/assets/pages.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/pages.css?v=5">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -97,10 +97,10 @@
     </nav>
   </div>
 </footer>
-<script type="module" src="/assets/site.js?v=4"></script>
+<script type="module" src="/assets/site.js?v=5"></script>
 <script type="module">
-import { describe, stampSVG } from "/assets/stamp.js?v=4";
-import { SHELLY } from "/assets/art.js?v=4";
+import { describe, stampSVG } from "/assets/stamp.js?v=5";
+import { SHELLY } from "/assets/art.js?v=5";
 document.querySelectorAll("#fan .f-stamp").forEach((el) => { el.innerHTML = stampSVG(describe(el.dataset.path)); });
 document.getElementById("intro-crab").innerHTML = SHELLY;
 const LOST = ["/listings/coral-cottage", "/weather/moon", "/beach/secret-cove", "/letters/to-the-sea", "/kites/for-rainy-days", "/the-good-teacups", "/lighthouse-log", "/listings/sandcastle-2019", "/postcards-from-nowhere"];

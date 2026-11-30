@@ -35,6 +35,8 @@ So the agency’s 404 page is the shore itself. The visitor arrives at an empty 
 | After 7 pm, your local time | **Night tide:** the beach turns to dusk, with stars and a moon. |
 | Drag the letter onto a shell | The letter flies in, the shell spins, and you go to that page. With a keyboard, **Tab** to a shell and press **Enter**. |
 | Keep / Download / Copy | Keep the stamp in your album (it flies to the header), save it as a PNG, or share the lost link. |
+| Beachcombing | Four things on the beach are clickable: the sign, the seagulls, a clam and a hole in the sand (press **F** to jump to the next). Each has a tiny story; find all four for the golden **Keeper of the Shore** stamp. |
+| Look at the sand | The address you typed is written in the sand — and the tide keeps washing it away. |
 | Click Shelly five times | She hides in her shell. |
 | Sound (in the header) | Paper, stamp thud, shell taps and a bell, all made in the browser. **Off by default.** |
 
@@ -51,7 +53,7 @@ So the agency’s 404 page is the shore itself. The visitor arrives at an empty 
 - **What went wrong, in human words.** The page starts with “404 · This shell is empty”, then the exact address the visitor tried, then the likely reasons. A visitor who skips the whole game still knows what happened and where to go.
 
 - **Side quests (all six):** messages in bottles — a guestbook of the lost built from word tiles, so it’s kind by design (`api/guestbook.js`, Upstash Redis); a suggested next step; sound with a mute; works offline (network-first `sw.js`); secrets (`/admin`, `/shelly`, `/secret`); and the message in English, हिन्दी and தமிழ்.
-- **Keyboard shortcuts** are listed on the page: `H` home, `B` back, `G` suggested page, `/` search, `T` turn the letter, `K` keep the stamp, `1`–`5` deliver to a shell.
+- **Keyboard shortcuts** are listed on the page: `H` home, `B` back, `G` suggested page, `/` search, `T` turn the letter, `K` keep the stamp, `F` beachcomb, `1`–`5` deliver to a shell.
 
 ## Under the hood
 

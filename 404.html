@@ -9,9 +9,9 @@
 <meta name="theme-color" content="#f5d3ce">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/lora.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=4">
-<link rel="stylesheet" href="/assets/post.css?v=4">
-<script type="module" src="/assets/post.js?v=4"></script>
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/post.css?v=5">
+<script type="module" src="/assets/post.js?v=5"></script>
 </head>
 <body class="page-404">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -88,21 +88,27 @@
           <li><kbd>K</kbd> Keep the stamp</li>
           <li><kbd>1</kbd>–<kbd>5</kbd> Deliver to a shell</li>
           <li><kbd>S</kbd> Talk to Shelly</li>
+          <li><kbd>F</kbd> Beachcomb (find the next thing)</li>
         </ul>
       </div>
     </div>
 
     <!-- 2. The beach: a small 3D diorama -->
     <div class="scene-col">
-      <div class="diorama" id="diorama" aria-hidden="true">
+      <div class="diorama" id="diorama" role="group" aria-label="The beach: Shelly, the empty shell, and a few things worth a closer look">
+        <p class="comb" id="comb" hidden><span aria-hidden="true">🔍</span> Beachcombing <b id="comb-n">0</b>/4</p>
         <div class="stage" id="stage">
-          <div class="layer sky"><span class="sun"></span><span class="stars"></span><span class="gulls"><svg viewBox="0 0 70 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 14q6-7 12 0 6-7 12 0"/><path d="M38 6q5-6 10 0 5-6 10 0"/></svg></span><span class="cloud c1"></span><span class="cloud c2"></span></div>
-          <div class="layer sea"><span class="wave w1"></span><span class="wave w2"></span><span class="wave w3"></span></div>
-          <div class="layer sand"></div>
-          <div class="layer prop old-shell" id="old-shell"></div>
-          <div class="layer prop sign" id="sign"></div>
-          <div class="layer prop starfish" id="starfish"></div>
-          <div class="layer prop prints"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="layer sky"><span class="sun" aria-hidden="true"></span><span class="stars" aria-hidden="true"></span><button type="button" class="gulls find" data-find="gull" aria-label="Beachcomb: the seagulls"><svg aria-hidden="true" viewBox="0 0 70 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 14q6-7 12 0 6-7 12 0"/><path d="M38 6q5-6 10 0 5-6 10 0"/></svg></button><span class="cloud c1" aria-hidden="true"></span><span class="cloud c2" aria-hidden="true"></span></div>
+          <div class="layer sea" aria-hidden="true"><span class="wave w1"></span><span class="wave w2"></span><span class="wave w3"></span></div>
+          <div class="layer sand" aria-hidden="true"></div>
+          <div class="layer prop old-shell" id="old-shell" aria-hidden="true"></div>
+          <button type="button" class="layer prop sign find" id="sign" data-find="sign" aria-label="Beachcomb: the No. 404 sign"></button>
+          <div class="layer prop starfish" id="starfish" aria-hidden="true"></div>
+          <div class="layer prop sand-writing" id="sand-writing" aria-hidden="true"><span id="sand-text"></span><i class="sweep"></i></div>
+          <button type="button" class="layer prop find clam" data-find="clam" aria-label="Beachcomb: a clam half-buried in the sand"></button>
+          <button type="button" class="layer prop find hole" data-find="hole" aria-label="Beachcomb: a small hole in the sand"></button>
+          <div class="reward" id="reward" aria-hidden="true"></div>
+          <div class="layer prop prints" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="layer prop crab-spot"><button type="button" class="shelly-btn" id="shelly-btn" tabindex="-1"></button></div>
         </div>
       </div>
@@ -240,6 +246,6 @@
     </nav>
   </div>
 </footer>
-<script type="module" src="/assets/site.js?v=4"></script>
+<script type="module" src="/assets/site.js?v=5"></script>
 </body>
 </html>

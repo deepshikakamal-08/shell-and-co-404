@@ -1,7 +1,7 @@
 // Shell & Co. — messages in bottles (the guestbook of the lost).
 // Notes are made from fixed word tiles, so every note is kind by design.
 // If the database isn't connected, the section simply stays hidden.
-import { play } from "/assets/site.js?v=4";
+import { play } from "/assets/site.js?v=5";
 
 export const TEMPLATES = [
   "Don’t panic — try {w}.",

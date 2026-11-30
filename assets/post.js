@@ -3,11 +3,11 @@
 // forwarding note on the back, and lets the visitor deliver it to a real page.
 // Everything here is an enhancement: the page already explains the 404 and
 // offers Home / Back / Search without JavaScript.
-import { describe, stampSVG, postmarkSVG, load, save } from "/assets/stamp.js?v=4";
-import { rank } from "/assets/search-index.js?v=4";
-import { play, updateAlbumCount } from "/assets/site.js?v=4";
-import { SHELLY, SHELLS, OLD_SHELL, SIGN, STARFISH } from "/assets/art.js?v=4";
-import { initGuestbook } from "/assets/guestbook.js?v=4";
+import { describe, stampSVG, postmarkSVG, load, save } from "/assets/stamp.js?v=5";
+import { rank } from "/assets/search-index.js?v=5";
+import { play, updateAlbumCount } from "/assets/site.js?v=5";
+import { SHELLY, SHELLS, OLD_SHELL, SIGN, STARFISH } from "/assets/art.js?v=5";
+import { initGuestbook } from "/assets/guestbook.js?v=5";
 
 const $ = (s) => document.querySelector(s);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -487,7 +487,7 @@ function flash(el) { if (!el) return; el.classList.remove("key-flash"); void el.
 document.addEventListener("keydown", (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
   const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) {
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) {
     if (e.key === "Escape") t.blur();
     return;
   }
@@ -507,3 +507,83 @@ document.addEventListener("keydown", (e) => {
 
 // ---------- Messages in bottles ----------
 initGuestbook();
+
+// ---------- Written in the sand: the lost address, washed away and rewritten ----------
+(() => {
+  const t = $("#sand-text");
+  if (t) t.textContent = shown.length > 26 ? shown.slice(0, 25) + "…" : shown;
+})();
+
+// ---------- Beachcombing: four things worth a closer look ----------
+const CLAM = `<svg viewBox="0 0 60 44" aria-hidden="true" focusable="false"><ellipse cx="30" cy="40" rx="26" ry="4" fill="rgba(160,120,60,.3)"/><path d="M6 32c0-10 10-18 24-18s24 8 24 18z" fill="#e7c9e6" stroke="#3a2427" stroke-width="3" stroke-linejoin="round"/><circle class="pearl" cx="30" cy="27" r="6" fill="#fffaf0" stroke="#3a2427" stroke-width="2"/><g class="lid"><path d="M6 32c0-14 10-24 24-24s24 10 24 24c-6 3-42 3-48 0z" fill="#f3d9f2" stroke="#3a2427" stroke-width="3" stroke-linejoin="round"/><path d="M30 10v20M20 13l4 18M40 13l-4 18M12 20l9 12M48 20l-9 12" stroke="#c98fc6" stroke-width="2" stroke-linecap="round"/></g></svg>`;
+const HOLE = `<svg viewBox="0 0 60 34" aria-hidden="true" focusable="false"><ellipse cx="30" cy="22" rx="24" ry="10" fill="#d9bc7f"/><ellipse cx="30" cy="21" rx="18" ry="7" fill="#5a3b2c"/><g class="peek"><circle cx="23" cy="15" r="5" fill="#fff" stroke="#3a2427" stroke-width="2"/><circle cx="37" cy="15" r="5" fill="#fff" stroke="#3a2427" stroke-width="2"/><circle cx="24" cy="16" r="2.4" fill="#3a2427"/><circle cx="36" cy="16" r="2.4" fill="#3a2427"/></g></svg>`;
+const TWINKLE = `<svg class="twinkle" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#fff3b0" stroke="#c98a2a" stroke-width=".6"/></svg>`;
+document.querySelector(".find.clam").innerHTML = CLAM;
+document.querySelector(".find.hole").innerHTML = HOLE;
+document.querySelectorAll(".find").forEach((b) => b.insertAdjacentHTML("beforeend", TWINKLE));
+
+const FINDS = {
+  sign: "The back of the sign says: “Moved out. Took the good shell. Left the view.” — the old tenant.",
+  gull: "That’s Gerald. He’s been guarding this empty shell since Tuesday. Mostly he guards chips.",
+  clam: "A pearl! The clam says it was saving it for a page that never came back. It’s yours now.",
+  hole: "Someone peeks out… the tenant’s cousin! He says the page moved to a bigger shell further up the beach.",
+};
+const comb = $("#comb"), combN = $("#comb-n");
+const foundSet = () => new Set(load().beach || []);
+function syncComb() {
+  const f = foundSet();
+  document.querySelectorAll(".find").forEach((b) => {
+    const on = f.has(b.dataset.find);
+    b.classList.toggle("found", on);
+    const base = b.getAttribute("aria-label").replace(/ \(found\)$/, "");
+    b.setAttribute("aria-label", on ? base + " (found)" : base);
+  });
+  combN.textContent = String(f.size);
+  comb.classList.toggle("done", f.size >= 4);
+  comb.hidden = false;
+}
+function spark(el) {
+  if (reduceMotion) return;
+  const d = dio.getBoundingClientRect(), r = el.getBoundingClientRect();
+  const s = document.createElement("span");
+  s.className = "pop-spark"; s.textContent = "✦";
+  s.style.left = (r.left + r.width / 2 - d.left) + "px"; s.style.top = (r.top - d.top) + "px";
+  dio.appendChild(s); setTimeout(() => s.remove(), 950);
+}
+function keeperReward() {
+  const st = load();
+  const kp = "/keeper/shore";
+  if (!st.album.some((a) => a.path === kp)) { st.album.unshift({ path: kp, shown: "Keeper of the Shore", gold: true, at: Date.now() }); save(st); }
+  const rw = $("#reward");
+  rw.innerHTML = stampSVG(describe(kp), { gold: true, label: "BEACHCOMBER · GOLD", title: "Keeper of the Shore: a golden stamp for finding everything on the beach" });
+  rw.classList.remove("show"); void rw.offsetWidth; rw.classList.add("show");
+  play("bell");
+  setTimeout(() => { updateAlbumCount(true); renderLedger(); }, reduceMotion ? 0 : 3200);
+  say("You found everything on this beach! Here’s the golden Keeper of the Shore stamp — only beachcombers get it. It’s in your album.");
+}
+document.querySelectorAll(".find").forEach((b) => {
+  b.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const k = b.dataset.find, st = load();
+    const f = new Set(st.beach || []);
+    const isNew = !f.has(k);
+    f.add(k); st.beach = [...f]; save(st);
+    syncComb();
+    if (isNew) { play("chirp"); spark(b); }
+    else play("tap");
+    say(FINDS[k] + (isNew ? ` (${f.size} of 4 found)` : ""));
+    if (isNew && f.size === 4) setTimeout(keeperReward, reduceMotion ? 0 : 1800);
+  });
+});
+syncComb();
+
+// F: jump to the next thing worth a closer look
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.key.toLowerCase() !== "f") return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+  e.preventDefault();
+  const next = [...document.querySelectorAll(".find")].find((b) => !b.classList.contains("found")) || document.querySelector(".find");
+  dio.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+  next.focus({ preventScroll: true });
+});
