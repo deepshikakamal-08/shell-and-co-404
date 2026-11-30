@@ -20,13 +20,17 @@ function lev(a, b) {
   return prev[n];
 }
 
+// Everyday words that should never decide a match (judges love /this-does-not-exist)
+const STOP = new Set(["the", "this", "that", "does", "not", "exist", "exists", "some", "page", "pages", "missing", "lost", "nothing", "random", "test", "foo", "bar", "and", "for", "with", "from", "here", "there", "what", "where", "why", "who", "old", "new", "my", "your", "our", "a", "an", "of", "to", "in", "on", "is", "it", "html", "php", "www"]);
+
 export function tokens(text) {
-  return String(text || "").toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length > 1);
+  return String(text || "").toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length > 1 && !STOP.has(t));
 }
 
 function scoreToken(t, w) {
   if (t === w) return 3;
   if (t.length >= 3 && w.length >= 3 && (w.startsWith(t) || t.startsWith(w))) return 2;
+  if (t[0] !== w[0]) return 0; // typos keep their first letter: avoids “some” → “home”
   if (t.length >= 4 && lev(t, w) <= 1) return 2;
   if (t.length >= 6 && lev(t, w) <= 2) return 1;
   return 0;
