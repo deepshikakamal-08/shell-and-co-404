@@ -7,6 +7,7 @@ import { describe, stampSVG, postmarkSVG, load, save } from "/assets/stamp.js";
 import { rank } from "/assets/search-index.js";
 import { play, updateAlbumCount } from "/assets/site.js";
 import { SHELLY, SHELLS, OLD_SHELL, SIGN, STARFISH } from "/assets/art.js";
+import { initGuestbook } from "/assets/guestbook.js";
 
 const $ = (s) => document.querySelector(s);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -32,17 +33,66 @@ const night = hour >= 19 || hour < 6;
 if (night) { document.body.classList.add("night"); $("#night-chip").hidden = false; }
 
 // ---------- Plain explanation + Shelly's guess ----------
-$("#explain").innerHTML = `We looked for <span class="path">${esc(shown)}</span> on this site. The page that lived there has moved house — or never lived here at all. The link may be old or mistyped.`;
+// ---------- Lost in three languages: English, हिन्दी, தமிழ் ----------
+const PATH = `<span class="path" lang="en">${esc(shown)}</span>`;
+const I18N = {
+  en: {
+    label: "Error 404 · Page not found", title: "This shell is empty", notfound: "This address could not be found.",
+    explain: `We looked for ${PATH} on this site. The page that lived there has moved house — or never lived here at all. The link may be old or mistyped.`,
+    next: "Suggested next step", home: "Back to Shell & Co.", back: "Go back", search: "Search", searchlabel: "Or search Shell & Co.",
+    fresh: "You came straight here (no previous page), so “Go back” takes you to our home page.",
+  },
+  hi: {
+    label: "त्रुटि 404 · पेज नहीं मिला", title: "यह सीप खाली है", notfound: "यह पता नहीं मिला।",
+    explain: `हमने इस साइट पर ${PATH} ढूँढा। जो पेज यहाँ रहता था, वह कहीं और चला गया है — या यहाँ कभी था ही नहीं। लिंक पुराना हो सकता है या गलत टाइप हुआ हो सकता है।`,
+    next: "सुझाया गया अगला कदम", home: "Shell & Co. पर वापस जाएँ", back: "पीछे जाएँ", search: "खोजें", searchlabel: "या Shell & Co. में खोजें",
+    fresh: "आप सीधे यहाँ आए हैं (कोई पिछला पेज नहीं है), इसलिए “पीछे जाएँ” आपको होम पेज पर ले जाएगा।",
+  },
+  ta: {
+    label: "பிழை 404 · பக்கம் கிடைக்கவில்லை", title: "இந்தச் சிப்பி காலியாக உள்ளது", notfound: "இந்த முகவரி கிடைக்கவில்லை.",
+    explain: `இந்தத் தளத்தில் ${PATH} என்பதைத் தேடினோம். இங்கே இருந்த பக்கம் வேறு இடத்துக்கு மாறிவிட்டது — அல்லது இங்கே ஒருபோதும் இருந்ததில்லை. இணைப்பு பழையதாக இருக்கலாம் அல்லது தவறாகத் தட்டச்சு செய்யப்பட்டிருக்கலாம்.`,
+    next: "பரிந்துரைக்கப்பட்ட அடுத்த படி", home: "Shell & Co.-க்குத் திரும்பு", back: "பின்செல்", search: "தேடு", searchlabel: "அல்லது Shell & Co.-வில் தேடுங்கள்",
+    fresh: "நீங்கள் நேரடியாக இங்கே வந்தீர்கள் (முந்தைய பக்கம் இல்லை), எனவே “பின்செல்” உங்களை முகப்புப் பக்கத்துக்கு அழைத்துச் செல்லும்.",
+  },
+};
+const notice = document.querySelector(".notice");
+function setLang(l, remember = false) {
+  const t = I18N[l] || I18N.en;
+  notice.lang = l;
+  notice.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t[el.dataset.i18n]; });
+  $("#explain").innerHTML = t.explain;
+  document.querySelectorAll("#lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  if (remember) { const st = load(); st.lang = l; save(st); }
+}
+$("#lang").hidden = false;
+document.querySelectorAll("#lang button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang, true)));
+const browserLang = (navigator.language || "en").slice(0, 2);
+setLang(state.lang || (I18N[browserLang] ? browserLang : "en"));
+
+// Offline: the service worker keeps a copy of this page (side quest: works offline)
+const offlineChip = $("#offline-chip");
+const syncOnline = () => { offlineChip.hidden = navigator.onLine; };
+window.addEventListener("online", syncOnline); window.addEventListener("offline", syncOnline); syncOnline();
 const DEST = { "/": "home", "/listings": "listings", "/stamps": "stamps", "/about": "about" };
 const ranked = rank(info.path);
 const guess = ranked[0] && ranked[0].score >= 2 && DEST[ranked[0].url] ? ranked[0] : null;
 const guessDest = guess ? DEST[guess.url] : "home";
 const guessTitle = guess ? guess.title : "Shell & Co.";
 const guessUrl = guess ? guess.url + (guess.anchor || "") : "/";
-if (guess) {
-  $("#guess").hidden = false;
-  $("#guess-text").innerHTML = `Shelly’s guess: it may have moved to <a href="${guessUrl}">${esc(guess.title)}</a>.`;
+// Suggested next step: one clear button to the most likely real page
+const houseRe = /(^|[\/\-_.])(coral|cottages?|listings?|rent|rentals?|let|flats?|villas?|houses?|rooms?|tenants?|homes?)([\/\-_.]|$)/;
+const pathWords = info.path.split(/[^a-z0-9]+/).filter((t) => t.length > 1);
+let next = { url: "/listings", title: "Browse the listings", why: "No close match for this address — most visitors here are looking for a shell." };
+if (/coral|cottage/.test(info.path)) {
+  next = { url: "/listings#moved", title: "Listings → Moved this week", why: "Coral Cottage was let this week. Its listing moved there." };
+} else if (guess) {
+  const hit = pathWords.find((t) => guess.words.some((w) => w === t || (t.length >= 3 && (w.startsWith(t) || t.startsWith(w)))));
+  next = { url: guessUrl, title: guess.title, why: hit ? `Shelly matched “${hit}” in the address you tried.` : "The closest real page to the address you tried." };
 }
+$("#next-step").hidden = false;
+$("#next-link").href = next.url;
+$("#next-title").textContent = next.title;
+$("#next-why").textContent = next.why;
 
 // ---------- Draw the scene ----------
 $("#old-shell").innerHTML = OLD_SHELL;
@@ -429,3 +479,31 @@ window.addEventListener("pageshow", (e) => {
   mini.style.transform = ""; mini.style.opacity = "";
   shells.forEach((s) => s.classList.remove("is-chosen", "is-over"));
 });
+
+// ---------- Keyboard shortcuts ----------
+// Single keys, ignored while typing in the search box or when a modifier is held.
+$("#keys").hidden = false;
+function flash(el) { if (!el) return; el.classList.remove("key-flash"); void el.offsetWidth; el.classList.add("key-flash"); }
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) {
+    if (e.key === "Escape") t.blur();
+    return;
+  }
+  const k = e.key.toLowerCase();
+  if (k === "h") { e.preventDefault(); location.href = "/"; }
+  else if (k === "b") { e.preventDefault(); goBack(); }
+  else if (k === "g") { e.preventDefault(); flash($("#next-link")); location.href = $("#next-link").getAttribute("href"); }
+  else if (k === "/") { e.preventDefault(); q.focus(); q.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" }); }
+  else if (k === "t") { e.preventDefault(); $("#letter3d").scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" }); flip(); flipBtn.focus({ preventScroll: true }); }
+  else if (k === "k") { e.preventDefault(); keepBtn.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" }); keepBtn.click(); }
+  else if (k === "s") { e.preventDefault(); chatter(); }
+  else if (/^[1-5]$/.test(k)) {
+    const s = shells[Number(k) - 1];
+    if (s) { e.preventDefault(); s.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" }); s.focus({ preventScroll: true }); deliver(s); }
+  }
+});
+
+// ---------- Messages in bottles ----------
+initGuestbook();

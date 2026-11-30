@@ -123,3 +123,4 @@
   .listing { grid-template-columns: 84px minmax(0, 1fr); padding: 18px; gap: 14px; }
   .moved { padding: 22px 18px; }
 }
+.prose kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; font-family: var(--sans); font-size: .7rem; background: var(--cream); border: 1.5px solid var(--line); border-radius: 5px; box-shadow: 0 2px 0 var(--line); }

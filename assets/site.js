@@ -116,3 +116,8 @@ function initSoundToggle() {
 
 initSoundToggle();
 updateAlbumCount();
+
+// Offline copy of the site (see /sw.js). Optional: failures are ignored.
+if ("serviceWorker" in navigator && location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+  try { navigator.serviceWorker && navigator.serviceWorker.register("/sw.js").catch(() => {}); } catch (e) { /* ignore */ }
+}

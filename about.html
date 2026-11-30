@@ -64,7 +64,7 @@
         <h2>If you skip everything</h2>
         <ul class="checks">
           <li>The first thing on the page says “404 · This shell is empty”, shows the address you tried, and explains in plain words what went wrong.</li>
-          <li>“Back to Shell &amp; Co.”, “Go back” and a search box come before the game.</li>
+          <li>A “Suggested next step” button points to the most likely real page, and “Back to Shell &amp; Co.”, “Go back” and a search box come before the game.</li>
           <li>“Go back” works from a fresh tab too: with no previous page, it takes you to our home page.</li>
           <li>Every shell is an ordinary link, so it works without JavaScript, by keyboard, and in a new tab.</li>
         </ul>
@@ -72,10 +72,21 @@
         <h2>Accessibility and performance</h2>
         <ul class="checks">
           <li>Everything works by keyboard. Dragging the letter is optional: Tab to a shell and press Enter.</li>
+          <li>Keyboard shortcuts are listed on the 404 page: <kbd>H</kbd> home, <kbd>B</kbd> back, <kbd>G</kbd> the suggested page, <kbd>/</kbd> search, <kbd>T</kbd> turn the letter, <kbd>K</kbd> keep the stamp, <kbd>1</kbd>–<kbd>5</kbd> deliver to a shell.</li>
           <li>Shelly’s words are announced by screen readers through a polite live region. Decorative drawings are hidden from them; each stamp has a text description.</li>
           <li>With reduced motion on, nothing drops, scuttles, tilts or types: the scene appears at once.</li>
           <li>Text contrast meets WCAG AA. Focus outlines are a visible dashed “cut here” line.</li>
           <li>No frameworks, no trackers, no third-party requests. All motion is CSS 3D transforms and a little JavaScript.</li>
+        </ul>
+
+        <h2>Side quests we took</h2>
+        <ul class="checks">
+          <li><strong>The guestbook of the lost:</strong> leave a message in a bottle for the next lost visitor. Notes are built from friendly word tiles (no free text), so every note is kind by design. They’re kept in a small Redis database through a Vercel function, with a gentle limit of three bottles per visitor every ten minutes.</li>
+          <li><strong>It knows the way back:</strong> the “Suggested next step” guesses which real page you meant from the words in the broken address.</li>
+          <li><strong>Sound, with a mute:</strong> made live in the browser, silent until you switch it on, with a visible toggle.</li>
+          <li><strong>Works offline:</strong> after one visit, a small service worker keeps a copy of the site. With no network, any address still shows the lost &amp; found (marked “Offline copy”). It always tries the network first, so online visits keep their real 404 status.</li>
+          <li><strong>A secret for the curious:</strong> try <a href="/admin">/admin</a>, <a href="/shelly">/shelly</a> or <a href="/secret">/secret</a>, or press Shelly five times.</li>
+          <li><strong>Lost in three languages:</strong> the plain-language message switches between English, हिन्दी and தமிழ். Your choice is remembered, and the page starts in your browser’s language when it’s one of the three.</li>
         </ul>
 
         <h2>Privacy</h2>

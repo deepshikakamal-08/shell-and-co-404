@@ -2,8 +2,8 @@
 
 > **Theme:** Cute · *The Pocket Post Office* — haX.baby 404 Hackathon 2026 · Team **Zero Downtime**
 
-**Live site:** https://YOUR-SITE.vercel.app
-**The broken URL to try:** https://YOUR-SITE.vercel.app/listings/coral-cottage
+**Live site:** https://shell-and-co-404.vercel.app
+**The broken URL to try:** https://shell-and-co-404.vercel.app/listings/coral-cottage
 
 Shell & Co. is an invented seaside letting agency for hermit crabs. On this beach, pages live in shells, and like hermit crabs they sometimes **move house**. Follow a link to a page that has moved and you’ll find its empty shell with a “No. 404 — moved out” sign. **Shelly**, the hermit-crab beach postie, meets you there. She has your visit as a returned letter. You can turn it over to read her forwarding note, keep the stamp that only that lost address prints, and help her deliver the letter to a real page, which is how you get home.
 
@@ -43,12 +43,15 @@ So the agency’s 404 page is the shore itself. The visitor arrives at an empty 
 - **Served for every route that doesn’t exist.** Vercel serves the static `404.html` for any unknown path, at any depth.
 - **A real HTTP 404.** It is not a single-page-app rewrite, so the document response is `404` on a direct request and on reload, never a `200` in a costume. Check it with:
   ```bash
-  curl -I https://YOUR-SITE.vercel.app/any/nested/nonsense   # → HTTP/2 404
+  curl -I https://shell-and-co-404.vercel.app/any/nested/nonsense   # → HTTP/2 404
   ```
 - **Real routes and assets still work.** `/`, `/listings`, `/stamps`, `/about`, `/search` and `/assets/*` return 200. Clean URLs come from `vercel.json`.
 - **A way home, back or to search.** “Back to Shell & Co.”, “Go back” and a search box come before the game. They are plain links and a plain form, so they work without JavaScript.
 - **Home works with no history.** If the visitor opened the link directly or in a fresh tab, “Go back” takes them to the home page instead of a blank tab, and the page says so.
 - **What went wrong, in human words.** The page starts with “404 · This shell is empty”, then the exact address the visitor tried, then the likely reasons. A visitor who skips the whole game still knows what happened and where to go.
+
+- **Side quests (all six):** messages in bottles — a guestbook of the lost built from word tiles, so it’s kind by design (`api/guestbook.js`, Upstash Redis); a suggested next step; sound with a mute; works offline (network-first `sw.js`); secrets (`/admin`, `/shelly`, `/secret`); and the message in English, हिन्दी and தமிழ்.
+- **Keyboard shortcuts** are listed on the page: `H` home, `B` back, `G` suggested page, `/` search, `T` turn the letter, `K` keep the stamp, `1`–`5` deliver to a shell.
 
 ## Under the hood
 
@@ -76,7 +79,7 @@ So the agency’s 404 page is the shore itself. The visitor arrives at an empty 
 ## Run it locally
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/shell-and-co-404.git
+git clone https://github.com/deepshikakamal-08/shell-and-co-404.git
 cd shell-and-co-404
 npx serve .
 # open http://localhost:3000/listings/coral-cottage
@@ -86,7 +89,9 @@ npx serve .
 
 ## Deploy (Vercel)
 
-Import the repo. Choose framework preset **Other**, leave the build command empty, and use the root as the output directory. Vercel serves `404.html` with status 404 for every unknown route. Netlify and GitHub Pages do the same.
+Import the repo. Choose framework preset **Other**, leave the build command empty, and use the root as the output directory. Vercel serves `404.html` with status 404 for every unknown route.
+
+**Guestbook (optional):** in the Vercel project, open **Storage**, create a free **Upstash for Redis** database and connect it to the project, then redeploy. The function reads `KV_REST_API_URL` / `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`). Without a database, the bottle section stays hidden and everything else works. `npx serve` runs the site locally but not the guestbook function.
 
 ## Project structure
 
@@ -108,6 +113,9 @@ assets/
   search-index.js    real pages + fuzzy matching
   fonts/             Lora + Poppins (SIL OFL 1.1)
 vercel.json          clean URLs + headers
+sw.js                offline copy (network-first service worker)
+api/guestbook.js     messages in bottles: Vercel function + Upstash Redis
+assets/guestbook.js  the bottle form and the notes on the shore
 docs/worklog.md      who did what, and which tools helped
 ```
 

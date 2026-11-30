@@ -41,37 +41,55 @@
     <!-- 1. Plain-language explanation and the way out. Works without JavaScript. -->
     <div class="notice paper">
       <span class="tape tape--tl" aria-hidden="true"></span>
-      <p class="label"><span class="dot" aria-hidden="true"></span>Error 404 · Page not found <span class="chip chip--ink" id="night-chip" hidden>Night tide</span></p>
-      <h1 id="title">404 <span class="dot-sep" aria-hidden="true">·</span> This shell is empty</h1>
-      <p class="plain"><strong>This address could not be found.</strong>
+      <div class="lang" id="lang" role="group" aria-label="Language" hidden>
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button>
+        <button type="button" data-lang="ta" lang="ta" aria-pressed="false">தமிழ்</button>
+      </div>
+      <p class="label"><span class="dot" aria-hidden="true"></span><span data-i18n="label">Error 404 · Page not found</span> <span class="chip chip--ink" id="night-chip" hidden>Night tide</span> <span class="chip chip--ink" id="offline-chip" hidden>Offline copy</span></p>
+      <h1 id="title">404 <span class="dot-sep" aria-hidden="true">·</span> <span data-i18n="title">This shell is empty</span></h1>
+      <p class="plain"><strong data-i18n="notfound">This address could not be found.</strong>
         <span id="explain">The page that lived at this address has moved house — or never lived here at all. The link may be old or mistyped.</span></p>
 
-      <p class="guess" id="guess" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>
-        <span id="guess-text"></span>
-      </p>
+      <div class="next-step" id="next-step" hidden>
+        <p class="next-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><span data-i18n="next">Suggested next step</span></p>
+        <a class="next-link" id="next-link" href="/"><span><b id="next-title">Shell &amp; Co. home</b><small id="next-why">The front office can point you anywhere.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
 
       <div class="btn-row">
         <a class="btn btn--ink" href="/">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5M10 20v-5h4v5"/></svg>
-          Back to Shell &amp; Co.
+          <span data-i18n="home">Back to Shell &amp; Co.</span>
         </a>
         <a class="btn" href="/" id="back-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-          Go back
+          <span data-i18n="back">Go back</span>
         </a>
       </div>
-      <p class="fresh-tab-note" id="fresh-tab-note" hidden>You came straight here (no previous page), so “Go back” takes you to our home page.</p>
+      <p class="fresh-tab-note" id="fresh-tab-note" data-i18n="fresh" hidden>You came straight here (no previous page), so “Go back” takes you to our home page.</p>
 
       <form class="search-form" action="/search" method="get" role="search" id="search-form">
-        <label for="q">Or search Shell &amp; Co.</label>
+        <label for="q" data-i18n="searchlabel">Or search Shell &amp; Co.</label>
         <input class="field" id="q" name="q" type="search" placeholder="Try “listings”, “cottage” or “stamps”" autocomplete="off" spellcheck="false">
         <button class="btn" type="submit">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
-          Search
+          <span data-i18n="search">Search</span>
         </button>
       </form>
       <ul class="search-results" id="search-results" aria-live="polite"></ul>
+      <div class="keys" id="keys" hidden>
+        <p class="keys-title">Keyboard shortcuts</p>
+        <ul>
+          <li><kbd>H</kbd> Home</li>
+          <li><kbd>B</kbd> Go back</li>
+          <li><kbd>G</kbd> Suggested page</li>
+          <li><kbd>/</kbd> Search</li>
+          <li><kbd>T</kbd> Turn the letter</li>
+          <li><kbd>K</kbd> Keep the stamp</li>
+          <li><kbd>1</kbd>–<kbd>5</kbd> Deliver to a shell</li>
+          <li><kbd>S</kbd> Talk to Shelly</li>
+        </ul>
+      </div>
     </div>
 
     <!-- 2. The beach: a small 3D diorama -->
@@ -160,10 +178,37 @@
     </div>
   </section>
 
+  <!-- 4. Messages in bottles: the guestbook of the lost (kind by design: notes are built from word tiles) -->
+  <section class="bottles wrap" id="bottles" aria-labelledby="bottles-title" hidden>
+    <div class="paper bottles-card">
+      <div class="bottles-compose">
+        <p class="label"><span class="step-num" aria-hidden="true">2</span> Optional · the guestbook of the lost</p>
+        <h2 id="bottles-title">Leave a note in a bottle</h2>
+        <p class="bottles-lede">For the next person who gets lost here. Pick the words — Shelly only carries kind ones.</p>
+        <form id="bottle-form" class="bottle-form">
+          <label for="bt">Your note</label>
+          <select id="bt" class="field"></select>
+          <label for="bw">Fill in the gap</label>
+          <select id="bw" class="field"></select>
+          <p class="bottle-preview" id="bottle-preview" aria-live="polite"></p>
+          <button class="btn btn--ink" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v3l2 2v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8l2-2z"/><path d="M8 13h8"/></svg>
+            Cork it &amp; throw
+          </button>
+          <p class="bottle-status" id="bottle-status" role="status"></p>
+        </form>
+      </div>
+      <div class="bottles-shore">
+        <p class="label"><span class="dot" aria-hidden="true"></span>Washed up lately · <span id="bottle-count"></span></p>
+        <ul class="bottle-list" id="bottle-list" aria-label="Notes from other lost visitors"></ul>
+      </div>
+    </div>
+  </section>
+
   <!-- 4. Deliver it: every shell on the shore is a real page -->
   <section class="deliver wrap" aria-labelledby="deliver-title">
     <div class="paper deliver-card">
-      <p class="label"><span class="step-num" aria-hidden="true">2</span> Optional · the way home</p>
+      <p class="label"><span class="step-num" aria-hidden="true">3</span> Optional · the way home</p>
       <h2 id="deliver-title">Help Shelly deliver it</h2>
       <p class="deliver-lede">Every shell on this shore is a real page. Drag the letter into one, or just pick a shell — Shelly will scuttle you there.</p>
       <ul class="shore" id="shore">
