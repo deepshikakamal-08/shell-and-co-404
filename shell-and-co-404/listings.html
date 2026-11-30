@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listings — Shell & Co.</title>
+<meta name="description" content="Shells to let on the tideline, and the homes that moved this week.">
+<meta name="theme-color" content="#f5d3ce">
+<meta property="og:title" content="Listings — Shell & Co.">
+<meta property="og:description" content="Shells to let on the tideline, and the homes that moved this week.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/lora.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pages.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Shell &amp; Co. — home">
+      <svg class="brand-mark" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><defs><mask id="bm"><rect width="40" height="48" fill="#fff"/><rect width="40" height="48" fill="none" stroke="#000" stroke-width="4.4" stroke-dasharray="0 6" stroke-linecap="round"/></mask></defs><rect width="40" height="48" fill="#fffaf0" mask="url(#bm)"/><rect x="5" y="5" width="30" height="38" fill="#b12a45"/><path d="M20 35 9 23c-2-7 3-12 11-13 8 1 13 6 11 13z" fill="#fdf4d6"/><path d="M20 34V13M20 34l-6-19M20 34l6-19" stroke="#b12a45" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span class="brand-name">Shell &amp; Co.<small>Listings</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/listings" aria-current="page">Listings</a>
+      <a href="/stamps">Stamps <span class="count" data-album-count data-n="0" aria-label="stamps kept">0</span></a>
+      <a href="/about">How it works</a>
+      <button type="button" class="sound-toggle" data-sound-toggle aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" d="M17 9l5 6M22 9l-5 6"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <span data-sound-label>Sound off</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section wrap" aria-labelledby="title">
+    <p class="label"><span class="dot" aria-hidden="true"></span>Listings</p>
+    <h1 id="title">Shells to let</h1>
+    <p class="lede">Every home here is invented, and every rent is in pebbles. Hermit crabs move up a shell size as they grow — so do our pages.</p>
+    <ul class="listings" aria-label="Shells to let"><li class="paper listing"><div class="l-art" data-art="scallop" aria-hidden="true"></div><div class="l-body"><h3>Scallop Studio</h3><p>Open-plan, fan-shaped, lovely morning light. Suits a young crab.</p><p class="l-meta"><span class="l-price">3 pebbles / week</span><span class="chip">Available</span></p></div></li><li class="paper listing"><div class="l-art" data-art="conch" aria-hidden="true"></div><div class="l-body"><h3>Conch Penthouse</h3><p>Spiral staircase, ocean acoustics, a little echoey. Top of the tide.</p><p class="l-meta"><span class="l-price">9 pebbles / week</span><span class="chip">Available</span></p></div></li><li class="paper listing"><div class="l-art" data-art="cowrie" aria-hidden="true"></div><div class="l-body"><h3>Cowrie Cottage</h3><p>Glossy, snug, polished floors. No pets (gulls).</p><p class="l-meta"><span class="l-price">5 pebbles / week</span><span class="chip">Viewing Saturday</span></p></div></li><li class="paper listing"><div class="l-art" data-art="nautilus" aria-hidden="true"></div><div class="l-body"><h3>Nautilus Lofts</h3><p>Thirty-odd rooms, each a little bigger than the last. Growing families welcome.</p><p class="l-meta"><span class="l-price">12 pebbles / week</span><span class="chip">Available</span></p></div></li></ul>
+    <section class="paper moved" id="moved" aria-labelledby="moved-t">
+      <p class="label"><span class="dot" aria-hidden="true"></span>Moved this week</p>
+      <h2 id="moved-t">Coral Cottage — let agreed</h2>
+      <p>Two bedrooms, one coral, a doorway you could fit a whole claw through. The tenant outgrew it and moved into a bigger shell down the beach, so its old page at <code>/listings/coral-cottage</code> is now an empty shell. Shelly forwards any post that arrives there.</p>
+      <p><a class="btn btn--small" href="/listings/coral-cottage">Visit the empty shell</a></p>
+    </section>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Shell &amp; Co. is an invented seaside letting agency for hermit crabs, and this is its 404 page — made for the 404 Hackathon by team Zero Downtime.</p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/listings">Listings</a>
+      <a href="/stamps">Stamp album</a>
+      <a href="/about">How it works</a>
+      <a href="/search">Search</a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="/assets/site.js"></script>
+<script type="module">
+import { SHELLS } from "/assets/art.js";
+document.querySelectorAll(".l-art").forEach((el) => { el.innerHTML = SHELLS[el.dataset.art](); });
+</script>
+</body>
+</html>

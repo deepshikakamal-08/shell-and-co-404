@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works — Shell & Co.</title>
+<meta name="description" content="The notice board: the story of Shell & Co.’s lost & found, how the 404 page works, accessibility, privacy and credits.">
+<meta name="theme-color" content="#f5d3ce">
+<meta property="og:title" content="How it works — Shell & Co.">
+<meta property="og:description" content="The notice board: the story of Shell & Co.’s lost & found, how the 404 page works, accessibility, privacy and credits.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/lora.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/pages.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Shell &amp; Co. — home">
+      <svg class="brand-mark" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><defs><mask id="bm"><rect width="40" height="48" fill="#fff"/><rect width="40" height="48" fill="none" stroke="#000" stroke-width="4.4" stroke-dasharray="0 6" stroke-linecap="round"/></mask></defs><rect width="40" height="48" fill="#fffaf0" mask="url(#bm)"/><rect x="5" y="5" width="30" height="38" fill="#b12a45"/><path d="M20 35 9 23c-2-7 3-12 11-13 8 1 13 6 11 13z" fill="#fdf4d6"/><path d="M20 34V13M20 34l-6-19M20 34l6-19" stroke="#b12a45" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span class="brand-name">Shell &amp; Co.<small>Notice board</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/listings">Listings</a>
+      <a href="/stamps">Stamps <span class="count" data-album-count data-n="0" aria-label="stamps kept">0</span></a>
+      <a href="/about" aria-current="page">How it works</a>
+      <button type="button" class="sound-toggle" data-sound-toggle aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" d="M17 9l5 6M22 9l-5 6"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <span data-sound-label>Sound off</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section wrap" aria-labelledby="title">
+    <p class="label"><span class="dot" aria-hidden="true"></span>Notice board</p>
+    <h1 id="title">How the lost &amp; found works</h1>
+    <p class="lede">Shell &amp; Co. is an invented seaside letting agency for hermit crabs, and its 404 page is a little post office on the shore. Here is the story, the logic it follows, and what we did so that everyone — including people who skip the game — knows what happened and where to go.</p>
+    <div class="paper board">
+      <div class="prose">
+        <h2>The story</h2>
+        <p>On this beach, every page lives in a shell. Pages move house the way hermit crabs do: they outgrow a shell, find a better one, and leave the old one empty. When you follow a link to an address that no longer exists, you arrive at an empty shell with a “No. 404 — moved out” sign.</p>
+        <p>Shelly, the beach postie, meets you there with your visit as a returned letter. She stamps it “Return to sender”, writes a forwarding note on the back, and asks you to help deliver it. Every shell on the shore is a real page, so delivering the letter is how you get home.</p>
+
+        <h2>The rules of the shore</h2>
+        <table>
+          <thead><tr><th scope="col">What you see</th><th scope="col">How it works</th></tr></thead>
+          <tbody>
+            <tr><td>A real “not found”</td><td>The host serves a static <code>404.html</code> for any unknown address, with HTTP status <strong>404</strong> — not a 200 page in a costume.</td></tr>
+            <tr><td>A different stamp for every address</td><td>The address is hashed; the hash picks one of 8 inks and 14 pictures. If the address names something Shelly can draw — a house, a shell, the moon, a key — the stamp shows it. The words in the address name the stamp.</td></tr>
+            <tr><td>The forwarding note</td><td>Written from the words in the address, with a reason the page moved and the nearest real page. House-hunting addresses are forwarded to <a href="/listings#moved">Moved this week</a>.</td></tr>
+            <tr><td>Rare misprints</td><td>About one address in sixteen prints its picture upside down.</td></tr>
+            <tr><td>Shelly remembers you</td><td>On your third lost letter you become a Regular and get a first-class gold stamp. After 7&nbsp;pm the beach switches to the night tide. Some addresses (try <a href="/admin">/admin</a> or <a href="/shelly">/shelly</a>) get their own reply.</td></tr>
+            <tr><td>Shelly’s guess</td><td>Words in the lost address are compared with each real page, with typo tolerance, and the closest shell glows.</td></tr>
+            <tr><td>Sound</td><td>Made live in your browser with the Web Audio API. Off until you switch it on.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>If you skip everything</h2>
+        <ul class="checks">
+          <li>The first thing on the page says “404 · This shell is empty”, shows the address you tried, and explains in plain words what went wrong.</li>
+          <li>“Back to Shell &amp; Co.”, “Go back” and a search box come before the game.</li>
+          <li>“Go back” works from a fresh tab too: with no previous page, it takes you to our home page.</li>
+          <li>Every shell is an ordinary link, so it works without JavaScript, by keyboard, and in a new tab.</li>
+        </ul>
+
+        <h2>Accessibility and performance</h2>
+        <ul class="checks">
+          <li>Everything works by keyboard. Dragging the letter is optional: Tab to a shell and press Enter.</li>
+          <li>Shelly’s words are announced by screen readers through a polite live region. Decorative drawings are hidden from them; each stamp has a text description.</li>
+          <li>With reduced motion on, nothing drops, scuttles, tilts or types: the scene appears at once.</li>
+          <li>Text contrast meets WCAG AA. Focus outlines are a visible dashed “cut here” line.</li>
+          <li>No frameworks, no trackers, no third-party requests. All motion is CSS 3D transforms and a little JavaScript.</li>
+        </ul>
+
+        <h2>Privacy</h2>
+        <p>Your lost-letter count and stamp album live in your browser’s local storage. Nothing is sent anywhere. Clear the album any time from the <a href="/stamps">Stamp Album</a>.</p>
+
+        <h2>Credits</h2>
+        <p>Made for the 404 Hackathon (Cute theme: “The Pocket Post Office”) by team Zero Downtime. Shell &amp; Co., its listings and Shelly are invented. Illustrations are hand-made SVG. Fonts: Lora and Poppins, both under the SIL Open Font License. AI assistance is described in the project README.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Shell &amp; Co. is an invented seaside letting agency for hermit crabs, and this is its 404 page — made for the 404 Hackathon by team Zero Downtime.</p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/listings">Listings</a>
+      <a href="/stamps">Stamp album</a>
+      <a href="/about">How it works</a>
+      <a href="/search">Search</a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="/assets/site.js"></script>
+
+</body>
+</html>
